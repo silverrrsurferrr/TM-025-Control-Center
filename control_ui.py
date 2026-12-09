@@ -317,17 +317,22 @@ class Api:
         return True
 
     def _set_startup(self, on):
-        exe = sys.executable if getattr(sys, "frozen", False) else None
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
-            if on:
-                if not exe:
-                    raise OSError("only available in the installed app (.exe)")
-                winreg.SetValueEx(k, APP_NAME, 0, winreg.REG_SZ, f'"{exe}" --tray')
-            else:
-                try:
-                    winreg.DeleteValue(k, APP_NAME)
-                except FileNotFoundError:
-                    pass
+        core.set_startup(on)
+
+    # ------------------------------------------------------------ updates (done by the service)
+    def update_state(self):
+        return core.send({"cmd": "update_state"}) or {"status": "error", "current": core.VERSION,
+                                                     "error": "The background service isn't running.", "can_install": False}
+
+    def check_update(self):
+        return bool(core.send({"cmd": "update_check"}))
+
+    def install_update(self):
+        r = core.send({"cmd": "update_install"})
+        return bool(r and r.get("ok"))
+
+    def open_release(self):
+        core.send({"cmd": "update_page"})
 
     def osd_preview(self):
         p = self._store.profile

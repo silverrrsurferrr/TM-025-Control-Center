@@ -28,6 +28,9 @@ from ctypes import wintypes as W
 import core
 import macros as MX
 import tm025_protocol as P
+import updater as UP
+
+JUST_UPDATED = False      # set by app.py when this start follows a self-update
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -386,6 +389,11 @@ class Osd:
 class Service:
     def __init__(self):
         self.store = core.Store()
+        if getattr(sys, "frozen", False) and self.store.data["settings"].get("start_with_windows"):
+            try:
+                core.set_startup(True)          # keep the startup entry pointing at this exe, even if it was moved
+            except OSError:
+                pass
         self.mouse = P.TM025()
         self.runner = MX.ActionRunner(self._resolve)
         self.runner.on_event = self._note
@@ -446,6 +454,14 @@ class Service:
         self._sync()
         threading.Thread(target=self._status_loop, daemon=True, name="status").start()
         threading.Thread(target=self._pipe_loop, daemon=True, name="pipe").start()
+        self.upd = UP.Updater(core.REPO, "TM-025-Control-Center.exe", core.VERSION)
+        UP.auto_loop(self.upd,
+                     wanted=lambda: self.store.data["settings"].get("auto_update", True),
+                     can_install_now=lambda: not (self.ui and self.ui.poll() is None),
+                     do_install=lambda: self._install_update(False),
+                     on_available=lambda v: self.notify(core.APP_NAME, f"Version {v} is ready. Open Settings → Updates to install it."))
+        if JUST_UPDATED:
+            self.notify(core.APP_NAME, f"Updated to version {core.VERSION}. Your profiles and settings are kept.")
         if open_ui:
             self.open_ui()
         self.schedule_trim(8000)
@@ -739,6 +755,12 @@ class Service:
         user32.DestroyWindow(self.osd.hwnd)
         user32.DestroyWindow(self.hwnd)
 
+    # -------- updates
+    def _install_update(self, reopen):
+        """Runs off the UI thread. On success the new version starts and this one quits."""
+        if self.upd.install([] if reopen else ["--tray"]):
+            self.call(self.quit)
+
     # -------- requests from the control window
     def _pipe_loop(self):
         from multiprocessing.connection import Listener
@@ -776,6 +798,16 @@ class Service:
             self.call(self.notify, m.get("title", core.APP_NAME), m.get("text", ""))
         elif cmd == "quit":
             self.call(self.quit)
+        elif cmd == "update_state":
+            return self.upd.state()
+        elif cmd == "update_check":
+            threading.Thread(target=self.upd.check, daemon=True).start()
+        elif cmd == "update_install":
+            if self.upd.status in ("downloading", "installing"):
+                return {"ok": False}
+            threading.Thread(target=self._install_update, args=(True,), daemon=True).start()
+        elif cmd == "update_page":
+            os.startfile(self.upd.page)
         else:
             return {"ok": False}
         return {"ok": True}

@@ -191,13 +191,14 @@ window.Macros = (function () {
     $('#st_tray').onchange = e => set('close_to_tray', e.target.checked);
     $('#st_boot').onchange = e => set('start_with_windows', e.target.checked);
     $('#st_osd').onchange = e => set('osd', e.target.checked);
+    $('#st_upd').onchange = e => set('auto_update', e.target.checked);
     $('#st_batt').onchange = e => set('battery_alert', +e.target.value);
     $('#st_osdtry').onclick = () => api.osd_preview();
   }
   function renderSettings() {
     const s = S.settings || {};
     $('#st_tray').checked = !!s.close_to_tray; $('#st_boot').checked = !!s.start_with_windows;
-    $('#st_osd').checked = !!s.osd; $('#st_batt').value = String(s.battery_alert || 0);
+    $('#st_osd').checked = !!s.osd; $('#st_upd').checked = s.auto_update !== false; $('#st_batt').value = String(s.battery_alert || 0);
   }
 
   /* ---------------- software actions in Customize ---------------- */

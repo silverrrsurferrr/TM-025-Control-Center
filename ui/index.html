@@ -63,6 +63,7 @@
 
       <div class="content">
         <div class="banner" id="banner"></div>
+          <div class="banner up" id="upbanner"></div>
 
         <!-- PERFORMANCE -->
         <section class="page active" id="page-perf">
@@ -235,6 +236,15 @@
               <div class="opt"><div class="k">Start with Windows<small>Opens hidden in the tray when you sign in</small></div><label class="toggle"><input type="checkbox" id="st_boot"><span class="sw"></span></label></div>
             </div>
             <div class="card s6">
+              <h2>Updates</h2>
+              <p class="hint">New versions come from this app's GitHub releases and are checked against GitHub's checksum before installing.</p>
+              <div class="opt"><div class="k">TM-025 Control Center <span class="upver" id="upver"></span><small id="upmsg">Checks GitHub for new versions.</small></div>
+                <div class="row"><button class="btn sm ghost" id="upcheck">Check for updates</button><button class="btn sm primary" id="upgo" hidden>Update now</button></div></div>
+              <div class="upprog" id="upprog" hidden><i></i></div>
+              <div class="opt"><div class="k">Install updates automatically<small>Checks a few times a day and updates quietly while the window is closed. Profiles and settings are kept.</small></div><label class="toggle"><input type="checkbox" id="st_upd"><span class="sw"></span></label></div>
+              <div class="opt"><div class="k">What's new<small>Release notes and downloads on GitHub</small></div><button class="btn sm ghost" id="uprel">Open</button></div>
+            </div>
+            <div class="card s6">
               <h2>Notifications</h2>
               <p class="hint">Small pop-ups so you always know what the mouse is doing.</p>
               <div class="opt"><div class="k">On-screen display<small>Shows DPI and profile changes at the bottom of the screen</small></div><div class="row"><button class="btn sm ghost" id="st_osdtry">Preview</button><label class="toggle"><input type="checkbox" id="st_osd"><span class="sw"></span></label></div></div>
@@ -251,5 +261,6 @@
 <script src="mouse.js"></script>
 <script src="app.js"></script>
 <script src="macros-ui.js"></script>
+<script src="updates.js"></script>
 </body>
 </html>

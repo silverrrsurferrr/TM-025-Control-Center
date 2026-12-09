@@ -329,3 +329,11 @@ canvas{width:100%;height:300px;display:block}
 .combo.gest .numrow{grid-template-columns:minmax(0,1fr) 190px}
 .glab{display:flex;align-items:center;gap:8px}
 .gdir{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:rgba(47,224,176,.12);color:var(--acc,#2fe0b0);font-size:12px;flex:none}
+
+/* updates */
+.upver{font-size:11px;font-weight:700;color:var(--muted);margin-left:6px;padding:1px 7px;border-radius:7px;background:#1b1f25;border:1px solid var(--line2)}
+#upmsg.err{color:#ff8a7a}
+.upprog{height:6px;border-radius:3px;background:#1b1f25;overflow:hidden;margin:4px 0 10px}
+.upprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.banner.up{border-color:rgba(61,242,163,.35);background:rgba(61,242,163,.07);color:#bff7dd}
+.banner.up #bup{margin-left:auto}

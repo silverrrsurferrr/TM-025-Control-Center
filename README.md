@@ -19,7 +19,7 @@
 
 Bought the **Saiggi TM-025** wireless ergonomic mouse, the one with the **side display** showing DPI, polling rate and battery, and couldn't find a decent driver for it? This is it.
 
-**TM-025 Control Center** is a single, portable `.exe`. Download it, double-click it, and you can control your mouse completely. There's no installer, no account, no ads and no telemetry.
+**TM-025 Control Center** is a single, portable `.exe`. Download it, double-click it, and you can control your mouse completely. There's no installer, no account, no ads and no telemetry (the only thing it contacts is GitHub, to check for updates).
 
 - 🎯 **Switch to 1000 Hz** for the lowest input lag, or drop to 125 Hz to stretch the battery
 - 🖱️ **Remap all 9 buttons**, including the thumb wheel, side buttons and the top buttons
@@ -27,6 +27,7 @@ Bought the **Saiggi TM-025** wireless ergonomic mouse, the one with the **side d
 - ✥ **Gesture button:** hold a button and swipe to switch desktops, open Task view, control media and more
 - 🎮 **Per-game profiles** that switch automatically when you open a game or app
 - 🔋 **Battery level in your tray**, with an alert before it dies
+- 🔄 **Updates itself** from GitHub, checked against GitHub's checksum, with a button in Settings if you'd rather choose when
 - 🪶 **Near-zero background use:** the tray service uses about 0% CPU and a few MB of RAM
 
 > Settings are saved **on the mouse itself**, so they keep working on any PC, even without the app.
@@ -130,6 +131,9 @@ Press **Apply to mouse** once. The app always keeps the side display enabled.
 
 **Does it work with other mice?**
 It's made specifically for the Saiggi TM-025 (2.4 GHz receiver). Other mice won't be detected.
+
+**How do I update TM-025 Control Center?**
+You don't have to. From version 1.2.0 the app checks its GitHub releases a few times a day and updates itself while its window is closed, keeping all your profiles and settings. You can also press **Check for updates** in **Settings → Updates**, or turn automatic installs off there. Every download is checked against the SHA-256 checksum GitHub publishes before it replaces anything. Older versions (before 1.2.0) need one manual download from the [Releases page](https://github.com/silverrrsurferrr/TM-025-Control-Center/releases/latest).
 
 **Does it need to stay running?**
 No. Polling rate, DPI and button mappings are stored on the mouse. The tray service is only needed for macros, software actions, per-app profiles, the DPI pop-up and battery alerts.

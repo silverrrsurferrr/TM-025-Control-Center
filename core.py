@@ -11,8 +11,10 @@ import macros as MX
 import tm025_protocol as P
 
 APP_NAME = "TM-025 Control Center"
+VERSION = "1.2.0"
+REPO = "silverrrsurferrr/TM-025-Control-Center"
 DEFAULT_SETTINGS = {"close_to_tray": True, "start_with_windows": False,
-                    "osd": True, "battery_alert": 15}
+                    "osd": True, "battery_alert": 15, "auto_update": True}
 BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "TM025Control")
 DATA_FILE = os.path.join(DATA_DIR, "settings.json")
@@ -133,3 +135,23 @@ def send(msg, timeout=1.5):
     finally:
         c.close()
     return None
+
+
+# ---------------------------------------------------------------- start with Windows
+RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+
+
+def set_startup(on):
+    """Add or remove the startup entry. It always points at the exe that is running now."""
+    import winreg
+    exe = sys.executable if getattr(sys, "frozen", False) else None
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
+        if on:
+            if not exe:
+                raise OSError("only available in the installed app (.exe)")
+            winreg.SetValueEx(k, APP_NAME, 0, winreg.REG_SZ, f'"{exe}" --tray')
+        else:
+            try:
+                winreg.DeleteValue(k, APP_NAME)
+            except FileNotFoundError:
+                pass
