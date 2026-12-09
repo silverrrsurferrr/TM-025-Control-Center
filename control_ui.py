@@ -44,9 +44,14 @@ class Api:
         self._log = self._log[-50:]
 
     def _save(self):
-        """Save settings and tell the background service to pick them up."""
-        self._save()
-        threading.Thread(target=core.send, args=({"cmd": "reload"},), daemon=True).start()
+        """Save settings and tell the background service to pick them up (debounced,
+        so dragging a slider doesn't flood the service)."""
+        self._store.save()
+        if self._reload_timer:
+            self._reload_timer.cancel()
+        self._reload_timer = threading.Timer(0.5, core.send, args=({"cmd": "reload"},))
+        self._reload_timer.daemon = True
+        self._reload_timer.start()
 
     def _connect(self):
         if self._mouse.connected:
@@ -234,9 +239,12 @@ class Api:
 
     # ------------------------------------------------------------ device
     def apply(self, profile=None):
-        if profile:
-            self.save_profile(profile)
-        p = self._store.data["profiles"][self._store.data["active"]]
+        try:
+            if profile:
+                self.save_profile(profile)
+            p = self._store.data["profiles"][self._store.data["active"]]
+        except Exception as e:                    # always answer, so the button never hangs
+            return {"ok": False, "error": f"Couldn't save settings: {type(e).__name__}: {e}"}
         return self._apply_profile(p)
 
     def _apply_profile(self, p):

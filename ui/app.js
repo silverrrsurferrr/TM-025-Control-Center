@@ -447,7 +447,10 @@ async function apply() {
   const btn = $('#apply');
   if (btn.disabled) return;
   btn.disabled = true; btn.classList.add('busy'); $('#applytxt').textContent = 'Applying…';
-  const r = await api.apply(draft);
+  let r;
+  try { r = await api.apply(draft); }
+  catch (e) { r = {ok: false, error: 'Could not apply: ' + ((e && e.message) || e)}; }
+  r = r || {ok: false};
   btn.disabled = false; btn.classList.remove('busy'); $('#applytxt').textContent = 'Apply to mouse';
   if (r.ok) { saved = JSON.stringify(draft); setDirty(); btn.classList.remove('done'); void btn.offsetWidth; btn.classList.add('done'); toast('Saved to mouse: ' + r.done.join(', ') + '.'); }
   else if (r.pending) { saved = JSON.stringify(draft); setDirty(); toast(r.error, 'info', 6000); }
