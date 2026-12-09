@@ -323,3 +323,9 @@ canvas{width:100%;height:300px;display:block}
 .combo .numrow .num{width:100%;min-width:0;box-sizing:border-box;text-align:left}
 .combo .numrow input.num{text-align:right}
 .combo .toggle{font-size:12px}
+
+/* gesture editor */
+.combo.gest .fnote{margin:0 0 6px;line-height:1.45;font-size:11.5px}
+.combo.gest .numrow{grid-template-columns:minmax(0,1fr) 190px}
+.glab{display:flex;align-items:center;gap:8px}
+.gdir{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:rgba(47,224,176,.12);color:var(--acc,#2fe0b0);font-size:12px;flex:none}

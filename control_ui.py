@@ -127,6 +127,8 @@ class Api:
             "button_funcs": P.BUTTON_FUNCS,
             "button_slots": P.BUTTON_SLOTS_FULL,
             "button_groups": P.BUTTON_GROUPS,
+            "gesture_actions": [[k, v[0]] for k, v in MX.GESTURE_ACTIONS.items()],
+            "gesture_default": MX.GESTURE_DEFAULT,
             "default_buttons": list(P.DEFAULT_BUTTONS),
             "macros": d.get("macros", {}),
             "settings": d["settings"],

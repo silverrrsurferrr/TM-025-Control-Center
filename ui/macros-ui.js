@@ -201,6 +201,7 @@ window.Macros = (function () {
   }
 
   /* ---------------- software actions in Customize ---------------- */
+  const GDIRS = [['click', '●', 'Click'], ['up', '↑', 'Up'], ['down', '↓', 'Down'], ['left', '←', 'Left'], ['right', '→', 'Right']];
   const MODES = [['once', 'Play once'], ['repeat', 'Repeat N times'], ['while_held', 'Repeat while held'], ['toggle', 'Toggle on / off']];
   function actionLabel(a) {
     if (!a) return null;
@@ -208,6 +209,7 @@ window.Macros = (function () {
     if (a.type === 'text') return 'Type: ' + (a.text || '').slice(0, 18);
     if (a.type === 'launch') return 'Launch: ' + (a.path || '').split(/[\\/]/).pop();
     if (a.type === 'url') return 'Open: ' + (a.url || '').replace(/^https?:\/\//, '').slice(0, 22);
+    if (a.type === 'gesture') return 'Gestures';
     return 'Action';
   }
   function actionsHtml(slot) {
@@ -223,11 +225,18 @@ window.Macros = (function () {
     if (t === 'text') ed = `<div class="combo"><textarea class="txt" id="ac_text" rows="3" placeholder="Text to type, e.g. your email or a chat line">${esc(a.text || '')}</textarea></div>`;
     if (t === 'launch') ed = `<div class="combo"><div class="keybox"><div class="key" id="ac_pick">${a.path ? esc(a.path.split(/[\\/]/).pop()) : 'Choose a program…'}</div></div></div>`;
     if (t === 'url') ed = `<div class="combo"><input class="txt" id="ac_url" placeholder="https://…" value="${esc(a.url || '')}"></div>`;
+    if (t === 'gesture') {
+      const opts = cur => (S.gesture_actions || []).map(([v, n]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(n)}</option>`).join('')
+        + (ms.length ? `<optgroup label="Macros">${ms.map(m => `<option value="macro:${m.id}" ${'macro:' + m.id === cur ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</optgroup>` : '');
+      ed = `<div class="combo gest"><p class="fnote">Hold the button and move the mouse, then let go. A press without moving counts as a click.</p>
+        ${GDIRS.map(([d, ic, n]) => `<div class="numrow"><span class="glab"><span class="gdir">${ic}</span>${n}</span><select class="num" data-g="${d}">${opts(a[d] || (S.gesture_default || {})[d] || 'none')}</select></div>`).join('')}</div>`;
+    }
     return `<div class="fgroup">Software actions <span class="fnote">· app must be running</span></div>
       ${row('macro', '⌨', 'Run macro')}${t === 'macro' ? ed : ''}
       ${row('text', 'T', 'Type text')}${t === 'text' ? ed : ''}
       ${row('launch', '▶', 'Launch program')}${t === 'launch' ? ed : ''}
-      ${row('url', '🌐', 'Open website')}${t === 'url' ? ed : ''}`;
+      ${row('url', '🌐', 'Open website')}${t === 'url' ? ed : ''}
+      ${row('gesture', '✥', 'Gestures')}${t === 'gesture' ? ed : ''}`;
   }
   function bindActions(box, slot) {
     draft.actions = draft.actions || {};
@@ -243,6 +252,7 @@ window.Macros = (function () {
       if (k === 'text') set({type: 'text', text: ''});
       if (k === 'launch') set({type: 'launch', path: ''});
       if (k === 'url') set({type: 'url', url: 'https://'});
+      if (k === 'gesture') set(Object.assign({type: 'gesture'}, S.gesture_default || {}));
     });
     const a = draft.actions[slot]; if (!a) return;
     const upd = patch => { Object.assign(a, patch); setDirty(); };
@@ -257,6 +267,7 @@ window.Macros = (function () {
       if (v && !/^https?:\/\//i.test(v)) { toast('Use a web address starting with https://', 'err'); return; }
       upd({url: v});
     };
+    box.querySelectorAll('[data-g]').forEach(el => el.onchange = e => upd({[el.dataset.g]: e.target.value}));
     if (g('#ac_pick')) g('#ac_pick').onclick = async () => { const p = await api.pick_file(); if (p) { upd({path: p}); renderCustomize(); } };
   }
 

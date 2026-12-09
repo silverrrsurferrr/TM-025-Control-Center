@@ -1,6 +1,6 @@
 """
 Software actions for TM-025 buttons: macros, launch program, open website,
-type text.
+type text, gestures (hold the button, swipe the mouse).
 
 How a button triggers one: the mouse is told to send F13+slot (F13..F21) for
 that button. Keyboards don't have those keys, so nothing else uses them. A
@@ -151,6 +151,71 @@ def open_url(url: str):
         webbrowser.open(url)
 
 
+# ---------------------------------------------------------------- gestures
+# Hold a gesture button and move the mouse: each direction (or a plain click)
+# runs one of these. id -> (label, keys pressed together, in order).
+WIN, CTRL, SHIFT, ALT, TAB = 0x5B, 0x11, 0x10, 0x12, 0x09
+LEFT, UP, RIGHT, DOWN = 0x25, 0x26, 0x27, 0x28
+GESTURE_ACTIONS = {
+    "none": ("Nothing", ()),
+    "task_view": ("Task view", (WIN, TAB)),
+    "switch_app": ("Switch app (Alt + Tab)", (ALT, TAB)),
+    "desktop": ("Show desktop", (WIN, 0x44)),
+    "desk_left": ("Previous virtual desktop", (CTRL, WIN, LEFT)),
+    "desk_right": ("Next virtual desktop", (CTRL, WIN, RIGHT)),
+    "snap_left": ("Snap window left", (WIN, LEFT)),
+    "snap_right": ("Snap window right", (WIN, RIGHT)),
+    "maximize": ("Maximize window", (WIN, UP)),
+    "minimize": ("Minimize window", (WIN, DOWN)),
+    "close": ("Close window", (ALT, 0x73)),
+    "explorer": ("File Explorer", (WIN, 0x45)),
+    "screenshot": ("Screenshot (Snipping Tool)", (WIN, SHIFT, 0x53)),
+    "back": ("Back", (ALT, LEFT)),
+    "forward": ("Forward", (ALT, RIGHT)),
+    "new_tab": ("New tab", (CTRL, 0x54)),
+    "close_tab": ("Close tab", (CTRL, 0x57)),
+    "reopen_tab": ("Reopen closed tab", (CTRL, SHIFT, 0x54)),
+    "next_tab": ("Next tab", (CTRL, TAB)),
+    "prev_tab": ("Previous tab", (CTRL, SHIFT, TAB)),
+    "copy": ("Copy", (CTRL, 0x43)),
+    "paste": ("Paste", (CTRL, 0x56)),
+    "undo": ("Undo", (CTRL, 0x5A)),
+    "redo": ("Redo", (CTRL, 0x59)),
+    "play": ("Play / pause", (0xB3,)),
+    "next_track": ("Next track", (0xB0,)),
+    "prev_track": ("Previous track", (0xB1,)),
+    "vol_up": ("Volume up", (0xAF,)),
+    "vol_down": ("Volume down", (0xAE,)),
+    "mute": ("Mute", (0xAD,)),
+}
+GESTURE_DIRS = ("click", "up", "down", "left", "right")
+GESTURE_DEFAULT = {"click": "task_view", "up": "maximize", "down": "desktop",
+                   "left": "desk_left", "right": "desk_right"}
+GESTURE_MIN_MOVE = 60   # physical pixels: less than this counts as a click
+
+
+def combo(keys):
+    for vk in keys:
+        key(vk, True)
+    for vk in reversed(keys):
+        key(vk, False)
+
+
+def cursor():
+    p = wintypes.POINT()
+    user32.GetCursorPos(ctypes.byref(p))
+    return p.x, p.y
+
+
+def gesture_dir(start, end):
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    if max(abs(dx), abs(dy)) < GESTURE_MIN_MOVE:
+        return "click"
+    if abs(dx) > abs(dy):
+        return "right" if dx > 0 else "left"
+    return "down" if dy > 0 else "up"
+
+
 # ---------------------------------------------------------------- runner
 class ActionRunner:
     """Turns trigger presses into actions according to each action's mode."""
@@ -159,6 +224,7 @@ class ActionRunner:
         self.resolve = resolve            # slot -> (action dict, macros dict) or None
         self.running = {}                 # slot -> (thread, stop event)
         self.held = set()
+        self.g_start = {}                 # slot -> cursor position when a gesture button went down
         self.on_event = None              # callback(text) for the UI / notifications
         self.on_thread_start = None       # e.g. opt the playback thread out of efficiency mode
 
@@ -198,6 +264,25 @@ class ActionRunner:
             if cur and cur[1] is stop:
                 self.running.pop(slot, None)
 
+    def _gesture(self, d, act, macros):
+        try:
+            if self.on_thread_start:
+                self.on_thread_start()
+            sub = act.get(d) or GESTURE_DEFAULT.get(d, "none")
+            if sub.startswith("macro:"):
+                m = macros.get(sub[6:])
+                label = "macro " + (m or {}).get("name", "missing")
+                if m:
+                    play_steps(m.get("steps", []))
+            else:
+                label, keys = GESTURE_ACTIONS.get(sub, GESTURE_ACTIONS["none"])
+                combo(keys)
+            if self.on_event:
+                self.on_event(f"Gesture {d}: {label}")
+        except Exception as e:
+            if self.on_event:
+                self.on_event(f"Gesture failed: {e}")
+
     def press(self, slot, down: bool):
         if down:
             if slot in self.held:          # key repeat from holding: ignore
@@ -209,6 +294,13 @@ class ActionRunner:
         if not r:
             return
         act, macros = r
+        if act.get("type") == "gesture":
+            if down:
+                self.g_start[slot] = cursor()
+            elif slot in self.g_start:
+                d = gesture_dir(self.g_start.pop(slot), cursor())
+                threading.Thread(target=self._gesture, args=(d, act, macros), daemon=True).start()
+            return
         mode = act.get("mode", "once") if act.get("type") == "macro" else "once"
         cur = self.running.get(slot)
         if down:

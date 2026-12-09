@@ -24,6 +24,7 @@ Bought the **Saiggi TM-025** wireless ergonomic mouse, the one with the **side d
 - 🎯 **Switch to 1000 Hz** for the lowest input lag, or drop to 125 Hz to stretch the battery
 - 🖱️ **Remap all 9 buttons**, including the thumb wheel, side buttons and the top buttons
 - ⚡ **Record macros** and put them on any button
+- ✥ **Gesture button:** hold a button and swipe to switch desktops, open Task view, control media and more
 - 🎮 **Per-game profiles** that switch automatically when you open a game or app
 - 🔋 **Battery level in your tray**, with an alert before it dies
 - 🪶 **Near-zero background use:** the tray service uses about 0% CPU and a few MB of RAM
@@ -58,7 +59,18 @@ Click a button on the picture (or in the list) and choose what it does:
 | **Windows** | Show desktop, close / minimize / maximize window, Run, This PC, Mail, Calculator |
 | **Editing** | Copy, paste, cut, select all, undo, save, new, open, print |
 | **Shortcuts** | Any key combination, such as Ctrl + Shift + Esc |
-| **Software actions** | Play a macro, type text, launch a program, open a website |
+| **Software actions** | Play a macro, type text, launch a program, open a website, gestures |
+
+### Gesture button
+Turn any button into a gesture button: **hold it, move the mouse up, down, left or right, and let go.** A press without moving counts as a click. Each of the five can do something different:
+
+- **Windows:** Task view, Alt + Tab, show desktop, next / previous virtual desktop, snap left / right, maximize, minimize, close window, File Explorer, screenshot
+- **Browser:** back, forward, new tab, close tab, reopen closed tab, next / previous tab
+- **Editing:** copy, paste, undo, redo
+- **Media:** play / pause, next / previous track, volume up / down, mute
+- **Any of your macros**
+
+The default setup: click = Task view, swipe left / right = switch virtual desktop, up = maximize, down = show desktop.
 
 ### Macros
 - **Record** keystrokes and mouse clicks with real timing, then edit every step
@@ -106,6 +118,9 @@ Open the app → **Performance** → pick 125, 250, 500 or 1000 Hz → **Apply t
 
 **How do I change the DPI on the TM-025?**
 On **Performance**, set up to 7 DPI stages. The DPI button on the mouse cycles through the stages you've switched on, and a pop-up shows the current value on screen.
+
+**Does the TM-025 have a gesture button?**
+It does with this app. Pick any button on **Customize** → **Gestures**, then choose what a click and each swipe direction does.
 
 **Can I remap the thumb wheel and side buttons?**
 Yes. All 9 buttons can be remapped on the **Customize** page, including the thumb wheel's up and down movement.
