@@ -11,7 +11,7 @@ import macros as MX
 import tm025_protocol as P
 
 APP_NAME = "TM-025 Control Center"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 REPO = "silverrrsurferrr/TM-025-Control-Center"
 DEFAULT_SETTINGS = {"close_to_tray": True, "start_with_windows": False,
                     "osd": True, "battery_alert": 15, "auto_update": True}
