@@ -8,16 +8,28 @@ window.Pair = (() => {
   let visible = false, timer = 0, P = null, applyAfter = true, lastPhase = 'idle', lastHtml = '';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
+  // The real TM-025 picture (labels removed: assets/mouse_top.png, 1030 x 1605 crop of the
+  // Customize picture) with the three pairing buttons lit up on top. Shapes are in that crop's pixels.
   const MOUSE = `
-    <svg class="pmouse" viewBox="0 0 160 220" aria-hidden="true">
-      <defs><linearGradient id="pmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f37"/><stop offset="1" stop-color="#15181d"/></linearGradient></defs>
-      <path d="M80 8c40 0 62 34 62 86v40c0 48-28 78-62 78S18 182 18 134V94C18 42 40 8 80 8z" fill="url(#pmg)" stroke="#3a404a" stroke-width="2"/>
-      <path class="pb pl" d="M78 10C42 12 20 44 20 92h58z"/>
-      <path class="pb pr" d="M82 10c36 2 58 34 58 82H82z"/>
-      <rect class="pb pw" x="70" y="34" width="20" height="40" rx="10"/>
-      <path d="M80 10v82M20 92h120" stroke="#0d0f12" stroke-width="2.5"/>
-      <g class="ptags"><text x="44" y="64">L</text><text x="80" y="100">M</text><text x="116" y="64">R</text></g>
-    </svg>`;
+    <div class="pmouse">
+      <img src="assets/mouse_top.png" alt="TM-025: hold left, wheel and right" draggable="false">
+      <svg viewBox="0 0 1030 1605" aria-hidden="true">
+        <defs><filter id="pglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+        <g class="pzones">
+          <g filter="url(#pglow)">
+            <path class="pz" d="M290 122 C 330 92 420 62 512 46 L 514 708 L 252 708 C 250 520 256 300 290 122 Z"/>
+            <path class="pz" d="M698 30 C 800 36 900 62 938 116 C 950 300 952 520 952 708 L 698 708 Z"/>
+            <rect class="pz pzw" x="552" y="196" width="110" height="270" rx="34"/>
+          </g>
+          <path class="pe" d="M290 122 C 330 92 420 62 512 46 L 514 708 L 252 708 C 250 520 256 300 290 122 Z"/>
+          <path class="pe" d="M698 30 C 800 36 900 62 938 116 C 950 300 952 520 952 708 L 698 708 Z"/>
+          <rect class="pe" x="552" y="196" width="110" height="270" rx="34"/>
+        </g>
+      </svg>
+      <span class="ptag" style="left:37.5%;top:24%">L</span>
+      <span class="ptag" style="left:59%;top:34%">M</span>
+      <span class="ptag" style="left:80%;top:24%">R</span>
+    </div>`;
 
   function html() {
     return `
@@ -76,8 +88,8 @@ window.Pair = (() => {
     const prof = (S && S.active) || 'Default';
     return `
       <div class="pflow">
-        <div class="pmouse-wrap ${okRx ? '' : 'dim'}">${MOUSE}<div class="phold"><i></i><span>Hold 3 s</span></div></div>
-        <ol class="plist">
+        <div class="pmouse-wrap ${okRx ? '' : 'dim'}">${MOUSE}<div class="phold"><i></i><span>Hold all three for 3 s</span></div></div>
+        <ol class="pslist">
           <li class="${okRx ? 'ok' : 'now'}"><strong>Plug in the receiver</strong>
             ${okRx ? `<span class="pgood">Receiver found</span>` : `Put the 2.4 GHz USB receiver in a port near the mouse. This page notices it as soon as you plug it in.`}</li>
           <li class="${okRx ? 'now' : ''}"><strong>Put the mouse in pairing mode</strong>
