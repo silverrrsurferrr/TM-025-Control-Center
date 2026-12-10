@@ -1,5 +1,5 @@
 """
-Saiggi TM-025 (and siblings) HID protocol.
+TM-025 wireless mouse HID protocol (also sold as Saiggi, MiniLuxis and other brands).
 
 Worked out by reading the maker's own driver (GamingMS.exe from
 "TM-025 Mouse Driver V2.1.3", Shenzhen Torich / Chunqiu Electronics).

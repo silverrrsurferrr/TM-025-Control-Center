@@ -1,7 +1,8 @@
 <div align="center">
 
 # TM-025 Control Center
-### The software your Saiggi TM-025 mouse deserves
+### The software your TM-025 mouse deserves
+**Works with the TM-025 sold as Saiggi, MiniLuxis, avakot, TSQQST, SIBEITU and unbranded "Ergonomic Wireless Mouse with OLED Display"**
 
 **Polling rate · DPI · Button remapping · Macros · Profiles · Battery: in one fast, free app for Windows.**
 
@@ -17,7 +18,9 @@
 
 ## Unlock what your TM-025 can really do
 
-Bought the **Saiggi TM-025** wireless ergonomic mouse, the one with the **side display** showing DPI, polling rate and battery, and couldn't find a decent driver for it? This is it.
+Bought the **TM-025** ergonomic wireless mouse, the one with the **OLED side display** showing DPI, polling rate and battery, an **infinite scroll wheel** and a **side scroll wheel**, and couldn't find a decent driver for it? This is it.
+
+The same mouse is sold under many names: **Saiggi**, **MiniLuxis**, **avakot**, **TSQQST**, **SIBEITU** and plain no-brand listings on Amazon, eBay, Newegg and others. If yours looks like the picture below, this app is for you. See [Is this my mouse?](#is-this-my-mouse) to check.
 
 **TM-025 Control Center** is a single, portable `.exe`. Download it, double-click it, and you can control your mouse completely. There's no installer, no account, no ads and no telemetry (the only thing it contacts is GitHub, to check for updates).
 
@@ -95,13 +98,40 @@ The default setup: click = Task view, swipe left / right = switch virtual deskto
 
 ---
 
+## Is this my mouse?
+
+The TM-025 is made by one factory and sold under different brand names. You most likely have one if it matches this:
+
+- **OLED screen** on the side by the thumb, showing DPI, polling rate (e.g. 1000Hz), battery and "2.4"
+- An **infinite (free-spinning) metal scroll wheel** on top, plus a **side scroll wheel** under your thumb
+- Two buttons behind the scroll wheel (one marked **DPI**), and two side buttons
+- **PixArt PAW3220** sensor, 2.4 GHz USB receiver plus Bluetooth, USB-C charging
+- Model **TM-025** on the label, or FCC ID **2AW3G-TM-025**
+
+| Sold as | Typical listing title |
+| --- | --- |
+| **Saiggi** | Saiggi TM-025 wireless mouse |
+| **MiniLuxis** | MiniLuxis Ergonomic Productivity Wireless Mouse, Infinite & Side Scroll |
+| **avakot** | avakot Ergonomic Wireless Mouse with Infinite Side Scroll & OLED Display |
+| **TSQQST** | TSQQST Ergonomic Wireless Mouse with Infinite Side Scroll / OLED Display |
+| **SIBEITU** | SIBEITU 2.4 GHz Ergonomic Mouse with OLED Display |
+| **No brand** | Ergonomic Wireless Mouse with Infinite Scroll & Side Scroll Wheel, OLED Display, PixArt 3220 |
+
+The app finds the mouse by its **USB receiver**, not by brand. If yours uses the same receiver, it's detected automatically, whatever name is on the box.
+
+> **Connect with the 2.4 GHz USB receiver.** The app talks to the mouse through the receiver, so settings can't be changed over Bluetooth.
+
+> Have this mouse under a brand that isn't listed? [Open an issue](https://github.com/silverrrsurferrr/TM-025-Control-Center/issues) with the brand name so other owners can find the app.
+
+---
+
 ## Download and install
 
 1. Go to **[Releases](https://github.com/silverrrsurferrr/TM-025-Control-Center/releases/latest)** and download **`TM-025-Control-Center.exe`**.
 2. Plug in the TM-025's 2.4 GHz USB receiver and double-click the exe.
 3. Change what you like and press **Apply to mouse** (or **Ctrl + S**).
 
-**Requirements:** Windows 10 or 11 (64-bit) and a Saiggi TM-025 with its 2.4 GHz receiver. The WebView2 runtime is built into Windows 11 and most Windows 10 PCs.
+**Requirements:** Windows 10 or 11 (64-bit) and a TM-025 mouse (any brand) with its 2.4 GHz receiver. The WebView2 runtime is built into Windows 11 and most Windows 10 PCs.
 
 > **"Windows protected your PC"?** The exe isn't code-signed yet, so SmartScreen may warn you the first time. Click **More info → Run anyway**. The full source code is in this repository if you'd rather check it or build it yourself.
 
@@ -111,10 +141,10 @@ The default setup: click = Task view, swipe left / right = switch virtual deskto
 
 ## FAQ
 
-**Is there a Saiggi TM-025 driver or software download?**
+**Is there a driver or software download for the TM-025 (Saiggi, MiniLuxis, avakot, TSQQST, SIBEITU)?**
 Yes, this one. TM-025 Control Center does everything the stock software does and more: macros, per-app profiles and a battery tray icon.
 
-**How do I change the polling rate on the Saiggi TM-025?**
+**How do I change the polling rate on the TM-025?**
 Open the app → **Performance** → pick 125, 250, 500 or 1000 Hz → **Apply to mouse**.
 
 **How do I change the DPI on the TM-025?**
@@ -130,7 +160,10 @@ Yes. All 9 buttons can be remapped on the **Customize** page, including the thum
 Press **Apply to mouse** once. The app always keeps the side display enabled.
 
 **Does it work with other mice?**
-It's made specifically for the Saiggi TM-025 (2.4 GHz receiver). Other mice won't be detected.
+It's made for the TM-025, which is sold under several brand names (see [Is this my mouse?](#is-this-my-mouse)). Any of those versions with the same USB receiver is detected automatically. Other mice won't be detected.
+
+**Does it work with the MiniLuxis vertical mouse?**
+MiniLuxis also sells a vertical mouse listed with the same model number. It hasn't been tested. If you try it, please [open an issue](https://github.com/silverrrsurferrr/TM-025-Control-Center/issues) and say whether it was detected.
 
 **How do I update TM-025 Control Center?**
 You don't have to. From version 1.2.0 the app checks its GitHub releases a few times a day and updates itself while its window is closed, keeping all your profiles and settings. You can also press **Check for updates** in **Settings → Updates**, or turn automatic installs off there. Every download is checked against the SHA-256 checksum GitHub publishes before it replaces anything. Older versions (before 1.2.0) need one manual download from the [Releases page](https://github.com/silverrrsurferrr/TM-025-Control-Center/releases/latest).
@@ -176,6 +209,6 @@ python -m PyInstaller --noconfirm --windowed --onefile --name "TM-025 Control Ce
 
 ---
 
-<sub>TM-025 Control Center is an independent, unofficial project and is not affiliated with or endorsed by Saiggi. Product names are used only to identify compatible hardware.</sub>
+<sub>TM-025 Control Center is an independent, unofficial project and is not affiliated with or endorsed by Saiggi, MiniLuxis, avakot, TSQQST, SIBEITU or the mouse's manufacturer. Brand names are used only to identify compatible hardware.</sub>
 
-<sub>Keywords: Saiggi TM-025 software, Saiggi TM025 driver, TM-025 mouse driver download, Saiggi wireless mouse software, Saiggi mouse polling rate, change DPI Saiggi mouse, TM-025 macro software, ergonomic wireless mouse with display, 1000 Hz wireless mouse software, mouse button remapping Windows.</sub>
+<sub>Keywords: TM-025 mouse software, TM025 driver, TM-025 mouse driver download, Saiggi TM-025 software, Saiggi mouse driver, MiniLuxis mouse software, MiniLuxis ergonomic mouse driver, avakot mouse software, avakot ergonomic wireless mouse driver, TSQQST mouse software, SIBEITU mouse software, ergonomic wireless mouse with OLED display software, infinite scroll side scroll mouse driver, PixArt 3220 wireless mouse software, OLED mouse polling rate, change DPI OLED mouse, 1000 Hz wireless mouse software, mouse button remapping Windows.</sub>
