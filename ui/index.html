@@ -40,6 +40,7 @@
         <button data-page="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Calibration</button>
         <div class="navh">SYSTEM</div>
         <button data-page="prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>Profiles</button>
+        <button data-page="pair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M12 3v3"/></svg>Pairing</button>
         <button data-page="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Polling Test</button>
         <button data-page="diag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Device Info</button>
         <button data-page="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
@@ -217,6 +218,9 @@
           </div>
         </section>
 
+        <!-- PAIRING (built by pair.js) -->
+        <section class="page" id="page-pair"></section>
+
         <!-- TEST -->
         <section class="page" id="page-test">
           <div class="meter">
@@ -275,6 +279,7 @@
 <script src="app.js"></script>
 <script src="macros-ui.js"></script>
 <script src="calib.js"></script>
+<script src="pair.js"></script>
 <script src="updates.js"></script>
 </body>
 </html>

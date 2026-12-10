@@ -41,6 +41,14 @@ CMD_LIGHTING = 0x06    # [0, mode, 0x42, 0x01]
 CMD_SLEEP = 0x07       # [minutes, lights_off_while_moving]
 CMD_SENSOR = 0x08      # [angle_snap, motion_sync, ripple]
 
+# Receiver link and pairing, also from GamingMS.exe (its "Pairing Tool").
+#   Feature report 0x05 (32 bytes): "05 '1' '0' '1' '0' <link> ...", link != 0 = mouse online.
+#   Feature report 0xBC (8 bytes):  "BC 03 00 00 00 00 00 00" puts the receiver in pairing mode.
+# The official tool sends 0xBC once, then checks report 0x05 every second for 25 s.
+REPORT_LINK = 0x05
+REPORT_PAIR = 0xBC
+PAIR_START = bytes([REPORT_PAIR, 0x03, 0, 0, 0, 0, 0, 0])
+
 POLLING_CODES = {125: 0x08, 250: 0x04, 500: 0x02, 1000: 0x01}
 POLLING_FROM_CODE = {v: k for k, v in POLLING_CODES.items()}
 POLLING_FROM_CODE.update({0x11: 2000, 0x12: 4000, 0x14: 8000})
@@ -213,6 +221,24 @@ class TM025:
     @property
     def connected(self):
         return self.cfg_dev is not None
+
+    # ---------- receiver link / pairing ----------
+    def link_online(self) -> bool | None:
+        """True if the receiver has a mouse linked, False if not, None if unknown."""
+        if not self.cfg_dev:
+            return None
+        with self.lock:
+            r = bytes(self.cfg_dev.get_feature_report(REPORT_LINK, 32))
+        if len(r) > 5 and r[0] == REPORT_LINK and r[1:5] == b"1010":
+            return r[5] != 0
+        return None
+
+    def start_pairing(self):
+        """Put the receiver in pairing mode (the mouse must be in pairing mode too)."""
+        if not self.cfg_dev:
+            raise NotFound("not connected")
+        with self.lock:
+            self.cfg_dev.send_feature_report(PAIR_START)
 
     # ---------- low level ----------
     def build(self, cmd: int, payload: bytes = b"", sub: int = 1) -> bytes:

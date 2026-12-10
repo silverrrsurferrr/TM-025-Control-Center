@@ -32,6 +32,18 @@
     set_auto_switch: async () => true, pick_exe: async () => 'game.exe', export_profile: async () => true, import_profile: async () => null,
     apply: async () => { await new Promise(r => setTimeout(r, 900)); return {ok: true, done: ['1000 Hz', 'DPI', 'lift-off']}; },
     set_os: async p => Object.assign(os, p), meter_start: async () => true, calib_start: async () => { window.__cal = {t0: performance.now(), sent: 0}; return true; }, calib_stop: async () => true,
+    pair_start: async (ap) => { window.__pr = {t0: performance.now(), ap, cancel: false}; return {ok: true}; },
+    pair_reset: async () => { window.__pr = null; return true; },
+    pair_cancel: async () => { if (window.__pr) window.__pr.cancel = true; return true; },
+    open_bt_settings: async () => true,
+    pair_state: async () => { const r = window.__pr, T = 30; let run = {phase: 'idle'}, link = true;
+      if (r) { const el = (performance.now() - r.t0) / 1000, ok = (window.__pairOk ?? 4.2);
+        if (r.cancel) run = {phase: 'cancelled'};
+        else if (ok > 0 && el >= ok) run = el < ok + 1.2 && r.ap ? {phase: 'applying', took: ok} : {phase: 'paired', took: ok, profile: 'Default', applied: r.ap ? {ok: true} : null};
+        else if (el >= T) run = {phase: 'failed', reason: 'timeout'};
+        else { run = {phase: 'waiting', elapsed: el, dropped: el > 0.6}; link = el < 0.6; }
+        if (run.phase === 'cancelled') window.__pr = null; }
+      return {receiver: window.__rx ?? true, receiver_pid: '04F3:026F', link, battery: 80, timeout: T, run}; },
     calib_read: async since => { const c = window.__cal; if (!c) return []; const out = []; const now = performance.now() - c.t0;
       for (let t = c.sent; t < now; t += 1) { const ph = t / 900, v = Math.sin(ph * 6.28) * 9; out.push([t, 0, Math.round(v + (Math.random() < .002 ? 60 : 0)), Math.round(Math.random() * 2 - 1), 0, 0]);
         if (Math.floor(t) % 700 === 0) out.push([t, 0, 0, 0, 0x1, 0]); if (Math.floor(t) % 700 === 450) out.push([t, 0, 0, 0, 0x2, 0]);

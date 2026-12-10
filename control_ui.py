@@ -36,6 +36,8 @@ class Api:
         self._svc = {}
         self._reload_timer = None
         self._frame = winframe.Frame(APP_NAME)
+        self._pair = {"phase": "idle"}
+        self._pair_cancel = threading.Event()
         threading.Thread(target=self._bg, daemon=True).start()
 
     # ------------------------------------------------------------ helpers
@@ -267,6 +269,92 @@ class Api:
             return {"ok": False, "error": f"{type(e).__name__}: {e}"}
         finally:
             self._apply_lock.release()
+
+    # ------------------------------------------------------------ pairing
+    PAIR_TIMEOUT = 30.0
+
+    def pair_state(self):
+        """Receiver and link status for the Pairing page, plus the pairing run's progress."""
+        link = None
+        if self._mouse.connected:
+            try:
+                link = self._mouse.link_online()
+            except OSError:
+                self._mouse.close()
+        st = self._mouse.last_status
+        p = dict(self._pair)
+        if p.get("phase") == "waiting":
+            p["elapsed"] = round(time.time() - p["t0"], 2)
+        return {"receiver": self._mouse.connected,
+                "receiver_pid": f"04F3:{self._mouse.pid:04X}" if self._mouse.connected and self._mouse.pid else None,
+                "link": link,
+                "battery": st.raw[4] if st and len(st.raw) > 4 and time.time() - st.when < 60 else None,
+                "timeout": self.PAIR_TIMEOUT,
+                "run": p}
+
+    def pair_start(self, apply_after=True):
+        if self._pair.get("phase") in ("starting", "waiting", "applying"):
+            return {"ok": False, "error": "Pairing is already running."}
+        if not self._connect():
+            return {"ok": False, "error": "Receiver not found. Plug in the TM-025's 2.4 GHz USB receiver."}
+        self._pair_cancel.clear()
+        self._pair = {"phase": "starting", "t0": time.time()}
+        threading.Thread(target=self._pair_run, args=(bool(apply_after),), daemon=True).start()
+        return {"ok": True}
+
+    def open_bt_settings(self):
+        os.startfile("ms-settings:bluetooth")
+        return True
+
+    def pair_reset(self):
+        """Back to the start screen after a finished, failed or cancelled run."""
+        if self._pair.get("phase") not in ("starting", "waiting", "applying"):
+            self._pair = {"phase": "idle"}
+        return True
+
+    def pair_cancel(self):
+        self._pair_cancel.set()
+        return True
+
+    def _pair_run(self, apply_after):
+        try:
+            self._mouse.start_pairing()
+        except Exception as e:
+            self._pair = {"phase": "failed", "reason": "send", "error": f"{type(e).__name__}: {e}"}
+            return
+        self._note("Pairing: receiver listening")
+        t0 = time.time()
+        self._pair = {"phase": "waiting", "t0": t0, "dropped": False}
+        dropped = False
+        while time.time() - t0 < self.PAIR_TIMEOUT:
+            if self._pair_cancel.wait(0.25):
+                self._pair = {"phase": "cancelled"}
+                self._note("Pairing cancelled")
+                return
+            try:
+                on = self._mouse.link_online()
+            except OSError:                          # receiver unplugged mid-way
+                self._mouse.close()
+                self._pair = {"phase": "failed", "reason": "unplugged"}
+                return
+            if on is False and not dropped:
+                dropped = True
+                self._pair["dropped"] = True
+            # Give the receiver a moment to drop the old link so an already-linked mouse
+            # doesn't count as a new pairing.
+            if on and (dropped or time.time() - t0 >= 1.5):
+                took = round(time.time() - t0, 1)
+                self._note(f"Pairing: mouse connected in {took} s")
+                res = None
+                if apply_after:
+                    self._pair = {"phase": "applying", "took": took}
+                    time.sleep(0.6)
+                    res = self._apply_profile(self._store.data["profiles"][self._store.data["active"]])
+                self._pair = {"phase": "paired", "took": took, "applied": res,
+                              "profile": self._store.data["active"]}
+                return
+        self._pair = {"phase": "failed", "reason": "timeout"}
+        self._note("Pairing: no mouse found")
 
     # ------------------------------------------------------------ macros & actions
     def save_macro(self, macro):

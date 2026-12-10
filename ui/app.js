@@ -10,6 +10,7 @@ const PAGES = {
   ptr: ['Pointer & Scroll', 'Windows cursor and scrolling behaviour'],
   cal: ['Calibration', 'Measure and tune your sensor, surface, buttons and aim'],
   prof: ['Profiles', 'Save setups and switch per app'],
+  pair: ['Pairing', 'Connect the mouse to its 2.4 GHz receiver'],
   test: ['Polling Test', 'Measure what the mouse really sends'],
   diag: ['Device Info', 'Receiver, sensor and battery details'],
   set: ['Settings', 'Background, startup and notifications'],
@@ -75,6 +76,7 @@ function go(page) {
   if (page === 'set' && window.Macros) Macros.renderSettings();
   if (page !== 'test' && testing) toggleTest();
   if (window.Calib) { if (page === 'cal') Calib.show(); else Calib.hide(); }
+  if (window.Pair) { if (page === 'pair') Pair.show(); else Pair.hide(); }
 }
 
 /* ------------------------------------------------------------- header / device */
@@ -84,6 +86,10 @@ function renderDevice() {
   if (S.online) { dot.className = 'dot on'; $('#ctext').textContent = 'Connected'; }
   else if (S.receiver) { dot.className = 'dot warn'; $('#ctext').textContent = 'Mouse asleep'; }
   else { dot.className = 'dot bad'; $('#ctext').textContent = 'No receiver'; }
+  const pill = dot.parentElement;                      // not connecting? one click to the pairing tool
+  pill.classList.toggle('link', !S.online);
+  pill.title = S.online ? '' : 'Mouse not connecting? Open the pairing tool';
+  pill.onclick = S.online ? null : () => go('pair');
   $('#devsub').textContent = S.receiver ? `${S.sensor} sensor · 2.4 GHz` : 'Plug in the USB receiver';
   if (st && st.battery != null) {
     $('#battpill').style.display = '';

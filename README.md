@@ -3,7 +3,7 @@
 # TM-025 Control Center
 ### The software your TM-025 mouse deserves
 
-**Polling rate · DPI · Button remapping · Gestures · Macros · Calibration · Per-app profiles: in one fast, free app for Windows 10 and 11.**
+**Polling rate · DPI · Button remapping · Gestures · Macros · Calibration · Pairing · Per-app profiles: in one fast, free app for Windows 10 and 11.**
 
 <sub>For the ergonomic wireless mouse with the OLED side display, sold as **Saiggi**, **MiniLuxis**, **avakot**, **TSQQST**, **SIBEITU** and unbranded.</sub>
 
@@ -27,6 +27,7 @@ It's a single, portable `.exe`. Download it, double-click it, and you're in cont
 - 🖱️ **Remap all 9 buttons**, including the thumb wheel, side buttons and top buttons
 - ✥ **Gesture button:** hold a button and swipe to switch desktops, open Task view, control media and more
 - 📏 **Calibration suite:** measure your real DPI, rate your mouse pad, match sensitivity across games, and test your buttons and scroll wheels
+- 📡 **Pairing tool:** reconnect the mouse to its receiver in seconds, with a live guide that works from the keyboard
 - ⚡ **Macros** recorded with real timing, on any button
 - 🎮 **Per-game profiles** that switch automatically when you open a game or app
 - 🔋 **Battery in your tray**, with an alert before it runs out
@@ -93,6 +94,18 @@ Six tools that measure your actual mouse instead of trusting the box:
 | **Straight lines** | Shows how much your swipes **tilt and wobble**, and whether angle snapping would help |
 
 > The TM-025's sensor has no lift-off or surface-tuning setting, so surface calibration here measures how well your pad and connection track; it doesn't change the sensor.
+
+### Pairing
+![Pairing tool: guided steps to pair the TM-025 with its 2.4 GHz receiver](docs/pairing.png)
+
+Mouse stopped connecting, or using a replacement receiver? The **Pairing** page reconnects them:
+
+- **Guided steps** with a live check that the receiver is plugged in, and an animation of the three buttons to hold
+- **Works from the keyboard:** press <kbd>Enter</kbd> to start and <kbd>Esc</kbd> to cancel, because the pointer can't move while the mouse is pairing
+- **Live countdown** that notices the moment the mouse connects (it checks 4 times a second; the official tool checks once a second)
+- **Sends your profile to the mouse** straight after pairing, so polling rate, DPI and buttons are right immediately
+- **Clear troubleshooting** if it doesn't connect, and a one-click link to Windows Bluetooth settings for Bluetooth mode
+- **Live connection panel:** receiver, mouse link and battery at a glance. When the mouse isn't connecting, the status in the sidebar takes you straight to Pairing.
 
 ### Macros
 - **Record** keystrokes and mouse clicks with their real timing, then edit every step
@@ -165,6 +178,9 @@ On **Performance**, set up to 7 DPI stages. The DPI button on the mouse cycles t
 **Does the TM-025 have a gesture button?**
 It does with this app. Pick any button on **Customize** → **Gestures**, then choose what a click and each swipe direction does.
 
+**How do I pair the TM-025 with its receiver?**
+Open the app → **Pairing**. Hold **Left + Middle (wheel) + Right** on the mouse for 3 seconds until the pairing light flashes, then press **Start pairing** (or **Enter**). The app tells you the moment it connects and sends your settings to the mouse.
+
 **Can I remap the thumb wheel and side buttons?**
 Yes. All 9 buttons can be remapped on the **Customize** page, including the thumb wheel's up and down movement.
 
@@ -227,4 +243,4 @@ python -m PyInstaller --noconfirm --windowed --onefile --name "TM-025 Control Ce
 
 <sub>TM-025 Control Center is an independent, unofficial project and is not affiliated with or endorsed by Saiggi, MiniLuxis, avakot, TSQQST, SIBEITU or the mouse's manufacturer. Brand names are used only to identify compatible hardware.</sub>
 
-<sub>Keywords: TM-025 mouse software, TM-025 calibration, mouse DPI accuracy test, mouse pad tracking test, cm/360 sensitivity converter, mouse gesture button Windows, TM025 driver, TM-025 mouse driver download, Saiggi TM-025 software, Saiggi mouse driver, MiniLuxis mouse software, MiniLuxis ergonomic mouse driver, avakot mouse software, avakot ergonomic wireless mouse driver, TSQQST mouse software, SIBEITU mouse software, ergonomic wireless mouse with OLED display software, infinite scroll side scroll mouse driver, PixArt 3220 wireless mouse software, OLED mouse polling rate, change DPI OLED mouse, 1000 Hz wireless mouse software, mouse button remapping Windows.</sub>
+<sub>Keywords: TM-025 mouse software, TM-025 pairing, TM-025 receiver pairing, re-pair wireless mouse receiver, TM-025 mouse not connecting, TM-025 calibration, mouse DPI accuracy test, mouse pad tracking test, cm/360 sensitivity converter, mouse gesture button Windows, TM025 driver, TM-025 mouse driver download, Saiggi TM-025 software, Saiggi mouse driver, MiniLuxis mouse software, MiniLuxis ergonomic mouse driver, avakot mouse software, avakot ergonomic wireless mouse driver, TSQQST mouse software, SIBEITU mouse software, ergonomic wireless mouse with OLED display software, infinite scroll side scroll mouse driver, PixArt 3220 wireless mouse software, OLED mouse polling rate, change DPI OLED mouse, 1000 Hz wireless mouse software, mouse button remapping Windows.</sub>
