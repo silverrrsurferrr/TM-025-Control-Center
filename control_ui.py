@@ -364,6 +364,20 @@ class Api:
         avg = round(sum(moving) / len(moving)) if moving else 0
         return {"rate": r, "peak": self._meter.peak, "avg": avg}
 
+    # ------------------------------------------------------------ calibration
+    def calib_start(self):
+        self._meter.start()
+        self._meter.record(True)
+        return True
+
+    def calib_stop(self):
+        self._meter.record(False)
+        self._meter.stop()
+        return True
+
+    def calib_read(self, since=0):
+        return self._meter.recorded(int(since))[:4000]
+
     # ------------------------------------------------------------ window
     def win_min(self):
         self._frame.minimize()

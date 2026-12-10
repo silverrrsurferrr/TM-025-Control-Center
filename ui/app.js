@@ -8,6 +8,7 @@ const PAGES = {
   cust: ['Customize', 'Choose what each button does'],
   mac: ['Macros', 'Record and edit keystroke and click sequences'],
   ptr: ['Pointer & Scroll', 'Windows cursor and scrolling behaviour'],
+  cal: ['Calibration', 'Measure and tune your sensor, surface, buttons and aim'],
   prof: ['Profiles', 'Save setups and switch per app'],
   test: ['Polling Test', 'Measure what the mouse really sends'],
   diag: ['Device Info', 'Receiver, sensor and battery details'],
@@ -73,6 +74,7 @@ function go(page) {
   if (page === 'mac' && window.Macros) Macros.render();
   if (page === 'set' && window.Macros) Macros.renderSettings();
   if (page !== 'test' && testing) toggleTest();
+  if (window.Calib) { if (page === 'cal') Calib.show(); else Calib.hide(); }
 }
 
 /* ------------------------------------------------------------- header / device */

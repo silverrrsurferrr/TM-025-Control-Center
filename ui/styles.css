@@ -337,3 +337,71 @@ canvas{width:100%;height:300px;display:block}
 .upprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
 .banner.up{border-color:rgba(61,242,163,.35);background:rgba(61,242,163,.07);color:#bff7dd}
 .banner.up #bup{margin-left:auto}
+
+/* ---------- calibration ---------- */
+.caltabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.caltabs button{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(23,26,31,.9),rgba(17,19,23,.9));cursor:pointer;text-align:left;transition:all .16s var(--ease);min-width:0}
+.caltabs button:hover{border-color:var(--line2)}
+.caltabs button.on{border-color:rgba(61,242,163,.5);box-shadow:var(--glow)}
+.caltabs svg{width:22px;height:22px;flex:none;color:var(--muted)}
+.caltabs button.on svg{color:var(--accent)}
+.caltabs span{display:flex;flex-direction:column;min-width:0}
+.caltabs b{font-size:12.5px;font-weight:650;line-height:1.25}
+.caltabs small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#calstage .hint{margin-top:10px}
+#calstage.calrun{border-color:rgba(61,242,163,.45);box-shadow:var(--glow)}
+.crow{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.clab{font-size:12px;color:var(--muted);min-width:78px}
+.cselect{width:auto;min-width:220px;text-align:left}
+.ctimer{font-variant-numeric:tabular-nums;font-size:15px}
+.cdpi{text-align:center;padding:26px 0 10px}
+.cbig{font-size:54px;font-weight:300;letter-spacing:-1px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--fg),var(--accent2));-webkit-background-clip:text;color:transparent}
+.cunit{font-size:12px;color:var(--muted);margin-top:2px}
+.cruns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.crun{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.crun span{font-size:11px;color:var(--muted)}.crun b{font-size:15px;font-variant-numeric:tabular-nums}
+.ccanvas{width:100%;height:220px;display:block;border-radius:10px;background:#0b0d10;border:1px solid var(--line)}
+.ccanvas.tall{height:300px}
+.clegend{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.clegend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ckv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+.ckv:first-child{border-top:0}
+.ckv span{color:var(--muted)}.ckv b{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.ckv.hi b{color:var(--accent)}
+.cverdict{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line2);display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.5}
+.cverdict b{font-size:13px}.cverdict span{color:var(--fg2)}
+.cverdict.ok{border-color:rgba(61,242,163,.35);background:rgba(61,242,163,.06)}.cverdict.ok b{color:var(--accent)}
+.cverdict.warn{border-color:rgba(255,181,71,.35);background:rgba(255,181,71,.06)}.cverdict.warn b{color:var(--warn)}
+.cverdict.bad{border-color:rgba(255,92,108,.35);background:rgba(255,92,108,.06)}.cverdict.bad b{color:var(--bad)}
+.cbadtxt{color:var(--bad)}
+.cscore{display:flex;align-items:baseline;gap:10px;padding:4px 0 12px}
+.cscore b{font-size:46px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1}
+.cscore span{font-size:13px;font-weight:650}
+.cscore.ok b,.cscore.ok span{color:var(--accent)}.cscore.warn b,.cscore.warn span{color:var(--warn)}.cscore.bad b,.cscore.bad span{color:var(--bad)}
+.ctips{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.ctips p{font-size:12.5px;line-height:1.55;color:var(--fg2)}
+.cnote{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.cfull{width:100%;margin-top:14px}
+.cform{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.cform .num{width:100%;text-align:left}
+.csep{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
+.csep::after{content:"";flex:1;height:1px;background:var(--line)}
+.cconv{margin-top:14px;padding:14px;border-radius:10px;background:rgba(43,200,242,.07);border:1px solid rgba(43,200,242,.3);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cconv span{font-size:12.5px;color:var(--fg2)}.cconv b{font-size:22px;color:var(--accent2);font-variant-numeric:tabular-nums}
+.cbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
+.cbtn{border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;display:flex;flex-direction:column;gap:2px;background:#0b0d10;transition:border-color .2s}
+.cbtn b{font-size:12.5px}.cbtn .cbn{font-size:30px;font-weight:300;font-variant-numeric:tabular-nums}
+.cbtn small{font-size:10.5px;color:var(--muted)}.cbtn em{font-style:normal;font-size:11px;color:var(--bad);min-height:15px}
+.cbtn.bad{border-color:rgba(255,92,108,.5)}
+.cbtn.hit{animation:chit .35s var(--ease)}
+@keyframes chit{0%{border-color:var(--accent);box-shadow:var(--glow)}100%{}}
+.cwheels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cwh{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted)}
+.cwh b{color:var(--fg);font-size:12.5px}
+.cstrip{width:100%;height:150px;border-radius:10px;background:#0b0d10;border:1px solid var(--line)}
+.cseg{display:flex;gap:4px;padding:3px;border-radius:10px;background:#0c0e11;border:1px solid var(--line)}
+.cseg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.cseg button.on{background:#1b1f25;color:var(--fg)}
+@media (max-width:1500px){.caltabs small{display:none}}
+@media (max-width:1060px){.caltabs{grid-template-columns:repeat(3,minmax(0,1fr))}}

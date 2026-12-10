@@ -31,7 +31,12 @@
     delete_profile: async n => { delete profiles[n]; active = Object.keys(profiles)[0]; return state(); },
     set_auto_switch: async () => true, pick_exe: async () => 'game.exe', export_profile: async () => true, import_profile: async () => null,
     apply: async () => { await new Promise(r => setTimeout(r, 900)); return {ok: true, done: ['1000 Hz', 'DPI', 'lift-off']}; },
-    set_os: async p => Object.assign(os, p), meter_start: async () => true, meter_stop: async () => true,
+    set_os: async p => Object.assign(os, p), meter_start: async () => true, calib_start: async () => { window.__cal = {t0: performance.now(), sent: 0}; return true; }, calib_stop: async () => true,
+    calib_read: async since => { const c = window.__cal; if (!c) return []; const out = []; const now = performance.now() - c.t0;
+      for (let t = c.sent; t < now; t += 1) { const ph = t / 900, v = Math.sin(ph * 6.28) * 9; out.push([t, 0, Math.round(v + (Math.random() < .002 ? 60 : 0)), Math.round(Math.random() * 2 - 1), 0, 0]);
+        if (Math.floor(t) % 700 === 0) out.push([t, 0, 0, 0, 0x1, 0]); if (Math.floor(t) % 700 === 450) out.push([t, 0, 0, 0, 0x2, 0]);
+        if (Math.floor(t) % 90 === 0) out.push([t, 0, 0, 0, 0x400, t % 2000 < 1000 ? -120 : 120]); }
+      c.sent = Math.ceil(now); return out; }, meter_stop: async () => true,
     meter_read: async () => { t++; const r = Math.round(960 + Math.random() * 40 - (t % 37 === 0 ? 300 : 0)); return {rate: r, peak: 1000, avg: 985}; },
     save_macro: async m => { const id = m.id || ('m' + Date.now()); macros[id] = Object.assign({}, m, {id}); return id; },
     delete_macro: async id => { delete macros[id]; return state(); },

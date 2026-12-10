@@ -1,4 +1,5 @@
-"""Measures real mouse report rate with Windows Raw Input (read-only)."""
+"""Measures real mouse report rate with Windows Raw Input (read-only), and records
+raw movement, button and wheel events for the Calibration tools."""
 import collections
 import ctypes
 import threading
@@ -34,7 +35,8 @@ class RAWINPUTHEADER(ctypes.Structure):
 
 
 class RAWMOUSE(ctypes.Structure):
-    _fields_ = [("usFlags", W.USHORT), ("usButtonFlags", W.USHORT),
+    # usButtonFlags/usButtonData sit in a ULONG-aligned union, hence the padding
+    _fields_ = [("usFlags", W.USHORT), ("_pad", W.USHORT), ("usButtonFlags", W.USHORT),
                 ("usButtonData", W.USHORT), ("ulRawButtons", W.ULONG),
                 ("lLastX", W.LONG), ("lLastY", W.LONG), ("ulExtraInformation", W.ULONG)]
 
@@ -65,6 +67,8 @@ class RateMeter:
         self.events = collections.defaultdict(collections.deque)
         self.peak = 0
         self.lock = threading.Lock()
+        self.rec = None                       # list of events while a calibration test runs
+        self.devs = {}                        # device handle -> small id
         self.hwnd = None
         self.thread = None
         self._proc = WNDPROC(self._wndproc)  # keep a reference
@@ -75,10 +79,19 @@ class RateMeter:
             size = W.UINT(ctypes.sizeof(ri))
             if user32.GetRawInputData(lp, RID_INPUT, ctypes.byref(ri), ctypes.byref(size),
                                       ctypes.sizeof(RAWINPUTHEADER)) > 0:
-                if ri.header.dwType == RIM_TYPEMOUSE and (ri.mouse.lLastX or ri.mouse.lLastY):
+                m = ri.mouse
+                if ri.header.dwType == RIM_TYPEMOUSE:
                     now = time.perf_counter()
+                    # absolute positions (pen tablets, remote desktop) aren't sensor counts
+                    moved = (m.lLastX or m.lLastY) and not (m.usFlags & 0x01)
                     with self.lock:
-                        self.events[ri.header.hDevice].append(now)
+                        if moved:
+                            self.events[ri.header.hDevice].append(now)
+                        if self.rec is not None and (moved or m.usButtonFlags) and len(self.rec) < 300000:
+                            dev = self.devs.setdefault(ri.header.hDevice, len(self.devs))
+                            data = ctypes.c_short(m.usButtonData).value if m.usButtonFlags & 0x0C00 else 0
+                            self.rec.append((round(now * 1000, 3), dev, m.lLastX if moved else 0, m.lLastY if moved else 0,
+                                             m.usButtonFlags, data))
         elif msg == WM_CLOSE:
             user32.DestroyWindow(hwnd)
             return 0
@@ -115,6 +128,15 @@ class RateMeter:
     def stop(self):
         if self.hwnd:
             user32.PostMessageW(self.hwnd, WM_CLOSE, 0, 0)
+
+    def record(self, on: bool):
+        with self.lock:
+            self.rec = [] if on else None
+
+    def recorded(self, since: int):
+        """Events after index `since`: [ms, device, dx, dy, button flags, wheel delta]."""
+        with self.lock:
+            return self.rec[since:] if self.rec is not None else []
 
     def rate(self):
         """Current reports/second of the fastest-moving mouse."""

@@ -28,6 +28,7 @@ The same mouse is sold under many names: **Saiggi**, **MiniLuxis**, **avakot**, 
 - 🖱️ **Remap all 9 buttons**, including the thumb wheel, side buttons and the top buttons
 - ⚡ **Record macros** and put them on any button
 - ✥ **Gesture button:** hold a button and swipe to switch desktops, open Task view, control media and more
+- 🎯 **Calibration suite:** measure your real DPI, rate your mouse pad, match sensitivity across games, and test buttons, scroll wheels and line drift
 - 🎮 **Per-game profiles** that switch automatically when you open a game or app
 - 🔋 **Battery level in your tray**, with an alert before it dies
 - 🔄 **Updates itself** from GitHub, checked against GitHub's checksum, with a button in Settings if you'd rather choose when
@@ -64,6 +65,20 @@ Click a button on the picture (or in the list) and choose what it does:
 | **Editing** | Copy, paste, cut, select all, undo, save, new, open, print |
 | **Shortcuts** | Any key combination, such as Ctrl + Shift + Esc |
 | **Software actions** | Play a macro, type text, launch a program, open a website, gestures |
+
+### Calibration
+Six tools that measure your actual mouse instead of trusting the box:
+
+| Tool | What it does |
+| --- | --- |
+| **DPI accuracy** | Slide the mouse along a bank card or ruler 3 times. It measures your **real DPI** (budget sensors are often 5–10% off) and corrects every DPI stage with one click. |
+| **Surface tracking** | Swipe on your mouse pad for 8 seconds. It finds **skipped reports** (wireless interference), **jumps and reversals** (surface problems) and your top tracking speed, then scores your setup with advice. |
+| **Sensitivity matcher** | Shows your **cm/360**, inches/360 and **eDPI**, and converts your sensitivity between CS2, Valorant, Apex Legends, Overwatch 2, Call of Duty and more, using your measured DPI. |
+| **Button chatter** | Click normally for 20 seconds. It catches a **worn switch registering one click as two**. |
+| **Scroll wheel** | Scroll both wheels for 15 seconds. It finds notches that **skip or scroll the wrong way**, a sign of a dirty encoder. |
+| **Straight lines** | Swipe 5 straight lines. It shows how much your swipes **tilt and wobble**, and whether angle snapping would help you. |
+
+> The TM-025's sensor has no lift-off or surface-tuning setting, so "mouse pad calibration" here means measuring how well your pad and connection actually track, not changing the sensor.
 
 ### Gesture button
 Turn any button into a gesture button: **hold it, move the mouse up, down, left or right, and let go.** A press without moving counts as a click. Each of the five can do something different:
@@ -149,6 +164,9 @@ Open the app → **Performance** → pick 125, 250, 500 or 1000 Hz → **Apply t
 
 **How do I change the DPI on the TM-025?**
 On **Performance**, set up to 7 DPI stages. The DPI button on the mouse cycles through the stages you've switched on, and a pop-up shows the current value on screen.
+
+**How do I check my mouse's real DPI?**
+**Calibration** → **DPI accuracy**. Slide the mouse along a bank card 3 times; the app measures your real DPI and can correct your DPI stages to match.
 
 **Does the TM-025 have a gesture button?**
 It does with this app. Pick any button on **Customize** → **Gestures**, then choose what a click and each swipe direction does.
