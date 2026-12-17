@@ -497,6 +497,7 @@ async function refresh() {
 }
 function wire() {
   $$('#nav button').forEach(b => b.onclick = () => go(b.dataset.page));
+  $$('#nav button').forEach(b => { b.title = b.textContent.trim(); });   // names for the icon-only menu in narrow windows
   $('#wmin').onclick = () => api.win_min();
   $('#wclose').onclick = () => api.win_close();
   // Title bar: hand the drag to Windows so Snap, Snap Layouts and drag-to-restore work.
