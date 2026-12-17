@@ -65,7 +65,9 @@ BUTTON_FUNCS = {
     "Left click": 0x100100, "Right click": 0x100200, "Middle click": 0x100400,
     "Back": 0x100800, "Forward": 0x101000,
     "Scroll up": 0x102000, "Scroll down": 0x104000,
-    "Scroll left": 0x600600, "Scroll right": 0x600700,
+    # The official driver calls these the other way round ("Tilt Left" = 0x600600),
+    # but on the mouse 0x600600 scrolls right and 0x600700 scrolls left.
+    "Scroll left": 0x600700, "Scroll right": 0x600600,
     "DPI cycle": 0x400100, "DPI up": 0x400200, "DPI down": 0x400300,
     "Triple click": 0x303203,
     "Play / Pause": 0x80CD00, "Next track": 0x80B500, "Previous track": 0x80B600,
@@ -91,7 +93,7 @@ BUTTON_GROUPS = {
     "Other": ["Disabled"],
 }
 LEFT_CLICK = 0x100100
-# Slot order in the firmware's table -> physical buttons 1,2,3,7,6,4,5,8,9
+# Slot order in the firmware's table -> physical buttons 1,2,3,7,6,4,5,9,8
 DEFAULT_BUTTONS = [0x100100, 0x100200, 0x100400, 0x100800, 0x101000,
                    0x600800, 0x400100, 0x600600, 0x600700]
 NUM_SLOTS = 9
@@ -343,7 +345,7 @@ BUTTON_SLOTS_FULL = [
     {"phys": "L", "slot": 0}, {"phys": "R", "slot": 1}, {"phys": "M", "slot": 2},
     {"phys": "T1", "slot": 5}, {"phys": "T2", "slot": 6},
     {"phys": "S1", "slot": 4}, {"phys": "S2", "slot": 3},
-    {"phys": "W1", "slot": 7}, {"phys": "W2", "slot": 8},
+    {"phys": "W1", "slot": 8}, {"phys": "W2", "slot": 7},
 ]
 CAPS = {"write": True, "buttons": True, "note": ""}
 

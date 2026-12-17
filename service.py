@@ -149,7 +149,7 @@ _sig(kernel32.CreateMutexW, W.HANDLE, W.LPVOID, W.BOOL, W.LPCWSTR)
 _sig(psapi.EmptyWorkingSet, W.BOOL, W.HANDLE)
 
 HINST = kernel32.GetModuleHandleW(None)
-MX_SLOT_NAMES = ["1", "2", "3", "7", "6", "4", "5", "8", "9"]   # slot -> number on the mouse picture
+MX_SLOT_NAMES = ["1", "2", "3", "7", "6", "4", "5", "9", "8"]   # slot -> number on the mouse picture
 
 
 # ---------------------------------------------------------------- small helpers
