@@ -10,8 +10,8 @@ window.MouseArt = (function () {
     {id: 'T2', n: '5', label: 'Top button (rear)',  box: [384, 202], dot: [228, 212]},
     {id: 'S1', n: '6', label: 'Side button (front)', box: [7, 177], dot: [118, 186]},
     {id: 'S2', n: '7', label: 'Side button (rear)',  box: [3, 256], dot: [121, 265]},
-    {id: 'W1', n: '8', label: 'Thumb wheel down',   box: [4, 211],  dot: [121, 220]},
-    {id: 'W2', n: '9', label: 'Thumb wheel up',     box: [27, 211], dot: [121, 224]},
+    {id: 'W1', n: '8', label: 'Thumb wheel left',   box: [4, 211],  dot: [121, 220]},
+    {id: 'W2', n: '9', label: 'Thumb wheel right',  box: [27, 211], dot: [121, 224]},
   ];
   const pct = (v, t) => (v / t * 100).toFixed(3) + '%';
   function html(opts) {

@@ -65,9 +65,7 @@ BUTTON_FUNCS = {
     "Left click": 0x100100, "Right click": 0x100200, "Middle click": 0x100400,
     "Back": 0x100800, "Forward": 0x101000,
     "Scroll up": 0x102000, "Scroll down": 0x104000,
-    # The official driver calls these the other way round ("Tilt Left" = 0x600600),
-    # but on the mouse 0x600600 scrolls right and 0x600700 scrolls left.
-    "Scroll left": 0x600700, "Scroll right": 0x600600,
+    "Scroll left": 0x600600, "Scroll right": 0x600700,
     "DPI cycle": 0x400100, "DPI up": 0x400200, "DPI down": 0x400300,
     "Triple click": 0x303203,
     "Play / Pause": 0x80CD00, "Next track": 0x80B500, "Previous track": 0x80B600,
@@ -93,9 +91,11 @@ BUTTON_GROUPS = {
     "Other": ["Disabled"],
 }
 LEFT_CLICK = 0x100100
-# Slot order in the firmware's table -> physical buttons 1,2,3,7,6,4,5,9,8
+# Slot order in the firmware's table -> physical buttons 1,2,3,7,6,4,5,9,8 (slot 8 = wheel rolled left, 7 = right)
 DEFAULT_BUTTONS = [0x100100, 0x100200, 0x100400, 0x100800, 0x101000,
-                   0x600800, 0x400100, 0x600600, 0x600700]
+                   0x600800, 0x400100, 0x600700, 0x600600]
+# The factory sends the thumb wheel's two directions backwards (rolling left scrolls right).
+FACTORY_WHEEL = [0x600600, 0x600700]
 NUM_SLOTS = 9
 # Key-combo modifier bits (HID)
 MODS = {"Ctrl": 0x01, "Shift": 0x02, "Alt": 0x04, "Win": 0x08}

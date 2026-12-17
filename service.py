@@ -454,6 +454,9 @@ class Service:
         self._sync()
         threading.Thread(target=self._status_loop, daemon=True, name="status").start()
         threading.Thread(target=self._pipe_loop, daemon=True, name="pipe").start()
+        if self.store.wheel_fixed:
+            self.store.save()
+            threading.Thread(target=self._send_wheel_fix, daemon=True).start()
         self.upd = UP.Updater(core.REPO, "TM-025-Control-Center.exe", core.VERSION)
         UP.auto_loop(self.upd,
                      wanted=lambda: self.store.data["settings"].get("auto_update", True),
@@ -592,6 +595,17 @@ class Service:
                 self._note("Mouse asleep: settings will be sent when it wakes")
             except Exception as e:
                 self._note(f"Apply failed: {e}")
+
+    def _send_wheel_fix(self):
+        """Once after updating: put the corrected thumb wheel direction on the mouse."""
+        p = self.store.profile
+        try:
+            if not self.mouse.connected:
+                self.mouse.open()
+        except Exception:
+            self.pending = p                  # sent as soon as the mouse is back
+            return
+        self._apply(p)
 
     def _status_loop(self):
         while True:

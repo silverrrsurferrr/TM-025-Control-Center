@@ -11,7 +11,7 @@ import macros as MX
 import tm025_protocol as P
 
 APP_NAME = "TM-025 Control Center"
-VERSION = "1.4.1"
+VERSION = "1.4.2"
 REPO = "silverrrsurferrr/TM-025-Control-Center"
 DEFAULT_SETTINGS = {"close_to_tray": True, "start_with_windows": False,
                     "osd": True, "battery_alert": 15, "auto_update": True}
@@ -36,6 +36,7 @@ def default_profile(name="Default"):
         "sleep_min": 1,
         "actions": {},          # slot (str) -> software action (macro, launch, url, text)
         "apps": [],
+        "wheel_fix": True,      # thumb wheel already stored the right way round (see normalize)
     }
 
 
@@ -47,7 +48,10 @@ def normalize(p):
             d[k] = p[k]
     b = p.get("buttons") or []
     if len(b) == P.NUM_SLOTS and all(x is not None for x in b):
-        d["buttons"] = b
+        d["buttons"] = list(b)
+        # Up to 1.4.1 the thumb wheel was stored backwards. Turn untouched wheels round, once.
+        if not p.get("wheel_fix") and d["buttons"][7:9] == P.FACTORY_WHEEL:
+            d["buttons"][7:9] = P.DEFAULT_BUTTONS[7:9]
     if d["polling_hz"] not in P.POLLING_CODES:
         d["polling_hz"] = 1000
     d["actions"] = {k: v for k, v in (d.get("actions") or {}).items()
@@ -71,6 +75,7 @@ class Store:
     def __init__(self):
         self.lock = threading.RLock()
         self._mtime = None
+        self.wheel_fixed = False        # True when loading turned a backwards thumb wheel round
         self.data = self._load()
 
     def _stat(self):
@@ -85,7 +90,11 @@ class Store:
             with open(DATA_FILE, encoding="utf-8") as f:
                 d = json.load(f)
             if d.get("profiles"):
-                d["profiles"] = {n: normalize(q) for n, q in d["profiles"].items()}
+                old = d["profiles"]
+                d["profiles"] = {n: normalize(q) for n, q in old.items()}
+                a = d.get("active")
+                if a in old and d["profiles"][a]["buttons"] != old[a].get("buttons"):
+                    self.wheel_fixed = True
                 d.setdefault("macros", {})
                 d["settings"] = {**DEFAULT_SETTINGS, **d.get("settings", {})}
                 if d.get("active") not in d["profiles"]:

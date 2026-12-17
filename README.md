@@ -182,7 +182,7 @@ It does with this app. Pick any button on **Customize** → **Gestures**, then c
 Open the app → **Pairing**. Hold **Left + Middle (wheel) + Right** on the mouse for 3 seconds until the pairing light flashes, then press **Start pairing** (or **Enter**). The app tells you the moment it connects and sends your settings to the mouse.
 
 **Can I remap the thumb wheel and side buttons?**
-Yes. All 9 buttons can be remapped on the **Customize** page, including the thumb wheel's up and down movement.
+Yes. All 9 buttons can be remapped on the **Customize** page, including the thumb wheel's left and right movement.
 
 **The side display / screen on my mouse went dark. How do I get it back?**
 Press **Apply to mouse** once. The app always keeps the side display enabled.
